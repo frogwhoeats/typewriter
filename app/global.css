@@ -1,0 +1,31 @@
+:root {
+  /* Backgrounds */
+  --background: #0d1117;
+  --surface: #161b22;
+
+  /* Text */
+  --foreground: #e6edf3;
+  --muted: #8b949e;
+  --placeholder: #484f58;
+
+  /* Borders */
+  --border: #30363d;
+
+  /* Accent */
+  --accent: #58a6ff;
+}
+
+@font-face {
+  font-family: "veteranType";
+  src : url("/veteran-font/veteran typewriter.ttf") format("truetype");
+}
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family:"veteranType", monospace;
+}
+
+/* Secondary text */
+.text-muted {
+  color: var(--muted);
+}
