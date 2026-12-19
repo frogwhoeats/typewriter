@@ -25,6 +25,7 @@ git checkout -b fix/issue-description
 ```
 
 Examples:
+
 - `feat/user-authentication`
 - `fix/login-validation`
 - `docs/update-installation-guide`

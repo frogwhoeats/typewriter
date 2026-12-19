@@ -22,7 +22,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -32,6 +34,7 @@
   "devDependencies": {
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
+    "prettier": "3.10.3",
     "typescript": "7.1.2"
   }
 }

@@ -17,15 +17,52 @@
 
 @font-face {
   font-family: "veteranType";
-  src : url("/veteran-font/veteran typewriter.ttf") format("truetype");
+  src: url("/veteran-font/veteran typewriter.ttf") format("truetype");
 }
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family:"veteranType", monospace;
+  font-family: "veteranType", monospace;
+  padding: 0;
+  margin: 0;
 }
 
 /* Secondary text */
 .text-muted {
   color: var(--muted);
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: 100vh;
+}
+
+.textarea-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 75%;
+  max-width: 850px;
+
+  padding: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 300px;
+  resize: none;
+  border: none;
+  outline: none;
+
+  font-family: "veteranType";
+  font-size: 1.2rem;
+  overflow: hidden;
+
+  background: transparent;
+  color: var(--foreground);
 }

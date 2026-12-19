@@ -6,7 +6,7 @@
 
 ## 🪜 Steps To Reproduce
 
-// step-by-step procedure to reproduce bug 
+// step-by-step procedure to reproduce bug
 
 ## Expected Behaviour
 
@@ -22,7 +22,7 @@
 
 ## Environment
 
-OS: 
+OS:
 
 Browser:
 

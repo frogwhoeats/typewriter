@@ -1,6 +1,9 @@
+import WritingPad from "../components/writingPad"
 
 export default function Page() {
-	return (
-		<p>Hello, my name is gourav and you?</p>
-	)
+  return (
+    <div className="wrapper">
+      <WritingPad />
+    </div>
+  )
 }
