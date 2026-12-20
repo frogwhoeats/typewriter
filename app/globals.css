@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: var(--font-inter), Inter, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+    --color-bg: #111214;
+    --color-surface: #191b1f;
+    --color-surfaceHover: #22252a;
+    --color-accent: #f5b942;
+    --color-accentDim: rgba(245, 185, 66, 0.14);
+    --color-textMain: #e2e4e9;
+    --color-textMuted: #565c67;
+    --color-textSub: #848c99;
+    --color-error: #e05a5a;
+    --color-errorExtra: #9e3a3a;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111214;
+    color: #e2e4e9;
+    font-family: var(--font-inter), "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #111214;
+}
+::-webkit-scrollbar-thumb {
+    background: #2b2f36;
+    border-radius: 3px;
+}
+
+/* Typing Viewport & Words */
+.typing-viewport {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    cursor: text;
+    line-height: 2.25rem;
+    height: calc(2.25rem * 3);
+}
+
+@media (min-width: 768px) {
+    .typing-viewport {
+        line-height: 2.75rem;
+        height: calc(2.75rem * 3);
+    }
+}
+
+.words-wrapper {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0;
+    transition: transform 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+.word {
+    display: inline-flex;
+    margin-right: 0.65em;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+.word.error-word {
+    border-bottom: 2px solid rgba(224, 90, 90, 0.75);
+}
+
+.letter {
+    position: relative;
+    color: #565c67;
+    transition: color 0.08s ease;
+}
+
+.letter.correct {
+    color: #e2e4e9;
+}
+
+.letter.incorrect {
+    color: #e05a5a;
+}
+
+.letter.extra {
+    color: #9e3a3a;
+    opacity: 0.9;
+}
+
+/* Smooth Animated Caret */
+.caret {
+    position: absolute;
+    width: 2.5px;
+    background-color: #f5b942;
+    border-radius: 2px;
+    transition:
+        transform 0.08s cubic-bezier(0.2, 0, 0, 1),
+        opacity 0.2s ease;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 0 0 8px rgba(245, 185, 66, 0.55);
+}
+
+.caret.blink {
+    animation: caretBlink 1s infinite ease-in-out;
+}
+
+@keyframes caretBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.15;
+    }
+}
+
+/* Hidden input captures mobile & desktop keystrokes cleanly */
+.hidden-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    top: 0;
+    left: 0;
+}
+
+/* Unfocused blur overlay */
+.blur-overlay {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: opacity 0.2s ease;
+}
+
+/* Keycap badge */
+.kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.45rem;
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: #848c99;
+    background-color: #1e2025;
+    border: 1px solid #2c3038;
+    border-radius: 0.35rem;
+}
+
+/* Smooth fade-in for results */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
