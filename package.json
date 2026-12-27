@@ -20,9 +20,10 @@
     "type": "module",
     "main": "index.js",
     "scripts": {
-        "dev": "next dev",
+        "dev": "node server/index.ts",
+        "dev:solo": "next dev",
         "build": "next build",
-        "start": "next start",
+        "start": "node server/index.ts --prod",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
     },

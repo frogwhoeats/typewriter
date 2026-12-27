@@ -24,6 +24,7 @@ interface TypingTestProps {
     onBlur: () => void
     onClickFocus: () => void
     onRestart: () => void
+    showRestartButton?: boolean
 }
 
 export function TypingTest({
@@ -47,6 +48,7 @@ export function TypingTest({
     onBlur,
     onClickFocus,
     onRestart,
+    showRestartButton = true,
 }: TypingTestProps) {
     const primaryStat =
         mode === "time"
@@ -183,26 +185,28 @@ export function TypingTest({
             </div>
 
             {/* Quick Restart Control */}
-            <div className="mt-8 flex flex-col items-center gap-3">
-                <button
-                    onClick={onRestart}
-                    title="Restart test (Esc or Tab+Enter)"
-                    className="p-3 rounded-xl text-textSub hover:text-accent hover:bg-surface border border-transparent hover:border-white/5 transition-all focus:outline-none focus:ring-2 focus:ring-accent/40 group"
-                >
-                    <svg
-                        className="w-5 h-5 group-hover:-rotate-90 transition-transform duration-300"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+            {showRestartButton && (
+                <div className="mt-8 flex flex-col items-center gap-3">
+                    <button
+                        onClick={onRestart}
+                        title="Restart test (Esc or Tab+Enter)"
+                        className="p-3 rounded-xl text-textSub hover:text-accent hover:bg-surface border border-transparent hover:border-white/5 transition-all focus:outline-none focus:ring-2 focus:ring-accent/40 group"
                     >
-                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                        <path d="M3 3v5h5" />
-                    </svg>
-                </button>
-            </div>
+                        <svg
+                            className="w-5 h-5 group-hover:-rotate-90 transition-transform duration-300"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                            <path d="M3 3v5h5" />
+                        </svg>
+                    </button>
+                </div>
+            )}
         </section>
     )
 }

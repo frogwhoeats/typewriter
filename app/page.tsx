@@ -14,6 +14,7 @@ export default function HomePage() {
             <Header
                 onReset={() => engine.resetTest()}
                 onFocusInput={engine.focusInput}
+                showMultiplayerLink
             />
 
             <main className="w-full max-w-4xl mx-auto px-5 sm:px-8 flex-1 flex flex-col justify-center py-6">

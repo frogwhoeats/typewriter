@@ -1,4 +1,4 @@
-import { Quote } from "@/types/typing"
+import type { Quote } from "@/types/typing"
 
 export const COMMON_WORDS: string[] = [
     "the",

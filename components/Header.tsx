@@ -1,52 +1,107 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import { soundEngine } from "@/utils/sound"
 
 interface HeaderProps {
-    onReset: () => void
-    onFocusInput: () => void
+    onReset?: () => void
+    onFocusInput?: () => void
+    showMultiplayerLink?: boolean
+    backToSoloHref?: string
 }
 
-export function Header({ onReset, onFocusInput }: HeaderProps) {
+export function Header({
+    onReset,
+    onFocusInput,
+    showMultiplayerLink = false,
+    backToSoloHref,
+}: HeaderProps) {
     const [soundOn, setSoundOn] = useState(false)
 
     const handleToggleSound = () => {
         const enabled = soundEngine.toggle()
         setSoundOn(enabled)
-        onFocusInput()
+        onFocusInput?.()
     }
 
+    const brandInner = (
+        <>
+            <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/30 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg transition-colors">
+                <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                >
+                    <path d="M4 17l6-6-6-6M12 19h8" />
+                </svg>
+            </div>
+            <div className="text-left">
+                <span className="font-mono font-semibold text-lg tracking-tight text-textMain group-hover:text-accent transition-colors">
+                    typewriter
+                </span>
+                <span className="hidden sm:inline-block ml-1.5 text-[10px] font-mono uppercase tracking-widest text-textMuted px-1.5 py-0.5 rounded bg-surface border border-white/5">
+                    v1.0
+                </span>
+            </div>
+        </>
+    )
+
     return (
-        <header className="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between">
-            <button
-                onClick={onReset}
-                className="flex items-center gap-2.5 group focus:outline-none"
-            >
-                <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/30 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg transition-colors">
-                    <svg
-                        className="w-4 h-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <path d="M4 17l6-6-6-6M12 19h8" />
-                    </svg>
-                </div>
-                <div className="text-left">
-                    <span className="font-mono font-semibold text-lg tracking-tight text-textMain group-hover:text-accent transition-colors">
-                        typewriter
-                    </span>
-                    <span className="hidden sm:inline-block ml-1.5 text-[10px] font-mono uppercase tracking-widest text-textMuted px-1.5 py-0.5 rounded bg-surface border border-white/5">
-                        v1.0
-                    </span>
-                </div>
-            </button>
+        <header className="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-3">
+            {backToSoloHref ? (
+                <Link
+                    href={backToSoloHref}
+                    className="flex items-center gap-2.5 group focus:outline-none"
+                >
+                    {brandInner}
+                </Link>
+            ) : (
+                <button
+                    onClick={onReset}
+                    className="flex items-center gap-2.5 group focus:outline-none"
+                >
+                    {brandInner}
+                </button>
+            )}
 
             <div className="flex items-center gap-2">
+                {showMultiplayerLink && (
+                    <Link
+                        href="/multiplayer"
+                        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-accentDim hover:bg-accent text-accent hover:text-bg border border-accent/30 text-xs font-semibold transition-all focus:outline-none"
+                    >
+                        <svg
+                            className="w-4 h-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>Play with Friends</span>
+                    </Link>
+                )}
+
+                {backToSoloHref && (
+                    <Link
+                        href={backToSoloHref}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/5 text-textSub hover:text-textMain text-xs font-medium transition-all focus:outline-none"
+                    >
+                        <span>Solo Mode</span>
+                    </Link>
+                )}
+
                 <button
                     onClick={handleToggleSound}
                     title="Toggle keypress sound"
