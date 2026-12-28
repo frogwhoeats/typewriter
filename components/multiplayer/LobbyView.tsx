@@ -87,11 +87,11 @@ export function LobbyView({
 
                 {/* Connection Status Pill */}
                 <div className="flex justify-center mb-5">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-white/5 text-xs font-mono text-textSub">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderSoft text-xs font-mono text-textSub shadow-sm">
                         <span
                             className={`w-2 h-2 rounded-full ${
                                 connectionStatus === "connected"
-                                    ? "bg-emerald-400"
+                                    ? "bg-emerald-500"
                                     : connectionStatus === "disconnected"
                                       ? "bg-error"
                                       : "bg-accent animate-pulse"
@@ -141,9 +141,9 @@ export function LobbyView({
                     </div>
                 )}
 
-                <div className="rounded-2xl bg-surface border border-white/5 p-6 shadow-2xl">
+                <div className="rounded-2xl bg-surface border border-borderSoft p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)]">
                     {/* Tabs */}
-                    <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-bg mb-6">
+                    <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-bg border border-borderSoft mb-6">
                         <button
                             type="button"
                             onClick={() => {
@@ -204,7 +204,7 @@ export function LobbyView({
                                 placeholder="e.g. Alex"
                                 autoComplete="off"
                                 required
-                                className="w-full px-4 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-accent/60 focus:outline-none font-mono text-sm text-textMain placeholder:text-textMuted"
+                                className="w-full px-4 py-2.5 rounded-xl bg-bg border border-borderSoft focus:border-accent/60 focus:bg-surface focus:outline-none font-mono text-sm text-textMain placeholder:text-textMuted transition-colors"
                             />
                             <p className="mt-1 text-[11px] text-textMuted">
                                 Unique per room, max {MAX_DISPLAY_NAME_LENGTH}{" "}
@@ -225,8 +225,8 @@ export function LobbyView({
                                             onClick={() => setDuration(d)}
                                             className={`py-2.5 rounded-xl font-mono text-sm font-semibold border transition-all ${
                                                 duration === d
-                                                    ? "bg-accentDim text-accent border-accent/40"
-                                                    : "bg-bg text-textSub border-white/5 hover:text-textMain"
+                                                    ? "bg-accentDim text-accent border-accent/35"
+                                                    : "bg-bg text-textSub border-borderSoft hover:text-textMain hover:bg-surfaceHover"
                                             }`}
                                         >
                                             {d}s
@@ -255,7 +255,7 @@ export function LobbyView({
                                         placeholder="A1B2C3D4"
                                         autoComplete="off"
                                         required
-                                        className="w-full px-4 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-accent/60 focus:outline-none font-mono text-sm uppercase tracking-wider text-textMain placeholder:text-textMuted"
+                                        className="w-full px-4 py-2.5 rounded-xl bg-bg border border-borderSoft focus:border-accent/60 focus:bg-surface focus:outline-none font-mono text-sm uppercase tracking-wider text-textMain placeholder:text-textMuted transition-colors"
                                     />
                                 </div>
                                 <div>
@@ -277,7 +277,7 @@ export function LobbyView({
                                         placeholder="8-char code"
                                         autoComplete="off"
                                         required
-                                        className="w-full px-4 py-2.5 rounded-xl bg-bg border border-white/10 focus:border-accent/60 focus:outline-none font-mono text-sm uppercase tracking-wider text-textMain placeholder:text-textMuted"
+                                        className="w-full px-4 py-2.5 rounded-xl bg-bg border border-borderSoft focus:border-accent/60 focus:bg-surface focus:outline-none font-mono text-sm uppercase tracking-wider text-textMain placeholder:text-textMuted transition-colors"
                                     />
                                 </div>
                             </div>
@@ -286,7 +286,7 @@ export function LobbyView({
                         <button
                             type="submit"
                             disabled={!isConnected || pendingAction}
-                            className="w-full mt-2 py-3 rounded-xl bg-accent text-bg font-semibold text-sm hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                            className="w-full mt-2 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-[0_4px_14px_rgba(79,70,229,0.28)] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                         >
                             {pendingAction
                                 ? "Connecting..."
@@ -315,11 +315,11 @@ export function LobbyView({
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-white/5 text-[11px] font-mono text-textSub">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-borderSoft text-[11px] font-mono text-textSub shadow-sm">
                         <span
                             className={`w-1.5 h-1.5 rounded-full ${
                                 isConnected
-                                    ? "bg-emerald-400"
+                                    ? "bg-emerald-500"
                                     : "bg-accent animate-pulse"
                             }`}
                         />
@@ -327,7 +327,7 @@ export function LobbyView({
                     </span>
                     <button
                         onClick={onLeaveRoom}
-                        className="px-3 py-1.5 rounded-lg bg-surface hover:bg-error/15 border border-white/5 hover:border-error/30 text-xs font-mono text-textSub hover:text-error transition-all"
+                        className="px-3 py-1.5 rounded-lg bg-surface hover:bg-error/10 border border-borderSoft hover:border-error/30 text-xs font-mono text-textSub hover:text-error transition-all shadow-sm"
                     >
                         Leave Room
                     </button>
@@ -352,7 +352,7 @@ export function LobbyView({
             />
 
             {/* Duration Config */}
-            <div className="rounded-2xl bg-surface border border-white/5 p-5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl bg-surface border border-borderSoft p-5 shadow-[0_4px_20px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <div className="text-xs font-mono uppercase tracking-wider text-textMuted">
                         Round Duration
@@ -373,8 +373,8 @@ export function LobbyView({
                                 onClick={() => onUpdateDuration(d)}
                                 className={`px-4 py-2 rounded-xl font-mono text-sm font-semibold border transition-all ${
                                     active
-                                        ? "bg-accentDim text-accent border-accent/40"
-                                        : "bg-bg text-textSub border-white/5 hover:text-textMain"
+                                        ? "bg-accentDim text-accent border-accent/35"
+                                        : "bg-bg text-textSub border-borderSoft hover:text-textMain hover:bg-surfaceHover"
                                 } ${!isOwner ? "cursor-default opacity-80" : ""}`}
                             >
                                 {d}s
@@ -385,12 +385,12 @@ export function LobbyView({
             </div>
 
             {/* Player List */}
-            <div className="rounded-2xl bg-surface border border-white/5 p-5 shadow-lg">
+            <div className="rounded-2xl bg-surface border border-borderSoft p-5 shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
                 <div className="text-xs font-mono uppercase tracking-wider text-textMuted mb-4">
                     Players in Lobby ({room.players.length})
                 </div>
 
-                <div className="divide-y divide-white/5">
+                <div className="divide-y divide-borderSoft">
                     {room.players.map((player) => {
                         const isMe = player.id === playerId
                         return (
@@ -402,8 +402,8 @@ export function LobbyView({
                                     <span
                                         className={`w-2 h-2 rounded-full shrink-0 ${
                                             player.connected
-                                                ? "bg-emerald-400"
-                                                : "bg-amber-400 animate-pulse"
+                                                ? "bg-emerald-500"
+                                                : "bg-amber-500 animate-pulse"
                                         }`}
                                         title={
                                             player.connected
@@ -415,17 +415,17 @@ export function LobbyView({
                                         {player.displayName}
                                     </span>
                                     {isMe && (
-                                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-textSub">
+                                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surfaceHover border border-borderSoft text-textSub">
                                             you
                                         </span>
                                     )}
                                     {player.isOwner && (
-                                        <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-accentDim text-accent border border-accent/30">
+                                        <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-accentDim text-accent border border-accent/20">
                                             owner
                                         </span>
                                     )}
                                     {!player.connected && (
-                                        <span className="text-[11px] font-mono text-amber-400">
+                                        <span className="text-[11px] font-mono text-amber-600">
                                             reconnecting...
                                         </span>
                                     )}
@@ -434,7 +434,7 @@ export function LobbyView({
                                 {isOwner && !isMe && (
                                     <button
                                         onClick={() => onKickPlayer(player.id)}
-                                        className="px-2.5 py-1 rounded-lg bg-bg hover:bg-error/15 border border-white/5 hover:border-error/30 text-[11px] font-mono text-textSub hover:text-error transition-colors shrink-0"
+                                        className="px-2.5 py-1 rounded-lg bg-bg hover:bg-error/10 border border-borderSoft hover:border-error/30 text-[11px] font-mono text-textSub hover:text-error transition-colors shrink-0"
                                     >
                                         Kick
                                     </button>
@@ -451,7 +451,7 @@ export function LobbyView({
                     <button
                         onClick={onStartRound}
                         disabled={!isConnected}
-                        className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-accent text-bg font-semibold text-sm hover:brightness-110 disabled:opacity-50 transition-all shadow-lg"
+                        className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm disabled:opacity-50 transition-all shadow-[0_4px_14px_rgba(79,70,229,0.28)]"
                     >
                         <svg
                             className="w-4 h-4"
@@ -463,7 +463,7 @@ export function LobbyView({
                         <span>Start Round ({room.duration}s)</span>
                     </button>
                 ) : (
-                    <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface border border-white/5 text-sm font-mono text-textSub">
+                    <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface border border-borderSoft text-sm font-mono text-textSub shadow-sm">
                         <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                         <span>Waiting for room owner to start...</span>
                     </div>

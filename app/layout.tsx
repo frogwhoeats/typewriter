@@ -22,9 +22,9 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+            className={`${inter.variable} ${jetbrainsMono.variable}`}
         >
-            <body className="min-h-screen flex flex-col justify-between selection:bg-accent/30 selection:text-textMain">
+            <body className="min-h-screen flex flex-col justify-between bg-bg text-textMain antialiased selection:bg-accent/15 selection:text-accent">
                 {children}
             </body>
         </html>

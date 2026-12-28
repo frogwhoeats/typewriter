@@ -36,7 +36,7 @@ export function RoomCredentialsCard({
     }
 
     return (
-        <div className="rounded-2xl bg-surface border border-white/5 p-5 shadow-lg">
+        <div className="rounded-2xl bg-surface border border-borderSoft p-5 shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-textMuted">
                     Room Credentials
@@ -48,7 +48,7 @@ export function RoomCredentialsCard({
                             "both"
                         )
                     }
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surfaceHover hover:bg-white/10 border border-white/5 text-[11px] font-mono text-textSub hover:text-textMain transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg hover:bg-surfaceHover border border-borderSoft text-[11px] font-mono text-textSub hover:text-textMain transition-colors"
                 >
                     {copied === "both" ? (
                         <span className="text-accent">Copied invite!</span>
@@ -80,7 +80,7 @@ export function RoomCredentialsCard({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-bg/70 border border-white/5">
+                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-bg border border-borderSoft">
                     <div>
                         <div className="text-[10px] font-mono uppercase tracking-wider text-textMuted mb-0.5">
                             Room ID
@@ -92,7 +92,7 @@ export function RoomCredentialsCard({
                     <button
                         onClick={() => copyText(roomId, "roomId")}
                         aria-label="Copy room ID"
-                        className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 text-xs font-mono text-textSub hover:text-textMain transition-colors shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSoft text-xs font-mono text-textSub hover:text-textMain transition-colors shrink-0 shadow-sm"
                     >
                         {copied === "roomId" ? (
                             <span className="text-accent">Copied</span>
@@ -102,7 +102,7 @@ export function RoomCredentialsCard({
                     </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-bg/70 border border-white/5">
+                <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-bg border border-borderSoft">
                     <div>
                         <div className="text-[10px] font-mono uppercase tracking-wider text-textMuted mb-0.5">
                             Password
@@ -114,7 +114,7 @@ export function RoomCredentialsCard({
                     <button
                         onClick={() => copyText(password, "password")}
                         aria-label="Copy room password"
-                        className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/10 text-xs font-mono text-textSub hover:text-textMain transition-colors shrink-0"
+                        className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSoft text-xs font-mono text-textSub hover:text-textMain transition-colors shrink-0 shadow-sm"
                     >
                         {copied === "password" ? (
                             <span className="text-accent">Copied</span>

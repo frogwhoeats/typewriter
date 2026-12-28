@@ -39,7 +39,7 @@ export function PlayerRaceStrip({
     }
 
     return (
-        <div className="mb-6 rounded-2xl bg-surface/80 border border-white/5 p-4">
+        <div className="mb-6 rounded-2xl bg-surface border border-borderSoft p-4 shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
             <div className="flex items-center justify-between mb-3">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-textMuted">
                     Live Race ({players.length})
@@ -65,8 +65,8 @@ export function PlayerRaceStrip({
                                     <span
                                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                                             player.connected
-                                                ? "bg-emerald-400"
-                                                : "bg-amber-400 animate-pulse"
+                                                ? "bg-emerald-500"
+                                                : "bg-amber-500 animate-pulse"
                                         }`}
                                     />
                                     <span
@@ -84,7 +84,7 @@ export function PlayerRaceStrip({
                                         </span>
                                     )}
                                     {!player.connected && (
-                                        <span className="text-[10px] text-amber-400">
+                                        <span className="text-[10px] text-amber-600">
                                             reconnecting
                                         </span>
                                     )}
@@ -98,10 +98,10 @@ export function PlayerRaceStrip({
                                     </span>
                                 </div>
                             </div>
-                            <div className="h-1.5 w-full rounded-full bg-bg overflow-hidden">
+                            <div className="h-1.5 w-full rounded-full bg-bg border border-borderSoft/60 overflow-hidden">
                                 <div
                                     className={`h-full rounded-full transition-all duration-300 ${
-                                        isMe ? "bg-accent" : "bg-textSub/70"
+                                        isMe ? "bg-accent" : "bg-textMuted/70"
                                     }`}
                                     style={{ width: `${barWidth}%` }}
                                 />

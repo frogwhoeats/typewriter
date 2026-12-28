@@ -18,7 +18,7 @@ export function ModeSelector({
     onTimeChange,
 }: ModeSelectorProps) {
     return (
-        <div className="mx-auto mb-10 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-xl bg-surface border border-white/5 shadow-lg">
+        <div className="mx-auto mb-10 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-xl bg-surface border border-borderSoft shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
             <button
                 onClick={() => onModeChange("time")}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -71,7 +71,7 @@ export function ModeSelector({
 
             {mode === "time" && (
                 <>
-                    <div className="w-px h-5 bg-white/10 mx-1" />
+                    <div className="w-px h-5 bg-borderSoft mx-1" />
                     <div className="flex items-center gap-1">
                         {TIME_OPTIONS.map((t) => (
                             <button

@@ -24,8 +24,8 @@ export function WpmChart({ samples }: WpmChartProps) {
         if (!ctx) return
 
         const gradient = ctx.createLinearGradient(0, 0, 0, 240)
-        gradient.addColorStop(0, "rgba(245, 185, 66, 0.25)")
-        gradient.addColorStop(1, "rgba(245, 185, 66, 0.0)")
+        gradient.addColorStop(0, "rgba(79, 70, 229, 0.2)")
+        gradient.addColorStop(1, "rgba(79, 70, 229, 0.0)")
 
         chartRef.current = new Chart(ctx, {
             type: "line",
@@ -35,19 +35,19 @@ export function WpmChart({ samples }: WpmChartProps) {
                     {
                         label: "WPM",
                         data: samples.map((s) => s.wpm),
-                        borderColor: "#f5b942",
+                        borderColor: "#4f46e5",
                         backgroundColor: gradient,
                         borderWidth: 2.5,
                         tension: 0.35,
                         fill: true,
                         pointRadius: 2.5,
                         pointHoverRadius: 5,
-                        pointBackgroundColor: "#f5b942",
+                        pointBackgroundColor: "#4f46e5",
                     },
                     {
                         label: "Raw",
                         data: samples.map((s) => s.raw),
-                        borderColor: "#565c67",
+                        borderColor: "#9aa1ad",
                         borderDash: [4, 4],
                         borderWidth: 1.5,
                         tension: 0.35,
@@ -66,7 +66,7 @@ export function WpmChart({ samples }: WpmChartProps) {
                         display: true,
                         align: "end",
                         labels: {
-                            color: "#848c99",
+                            color: "#5f6672",
                             boxWidth: 10,
                             boxHeight: 10,
                             usePointStyle: true,
@@ -74,10 +74,10 @@ export function WpmChart({ samples }: WpmChartProps) {
                         },
                     },
                     tooltip: {
-                        backgroundColor: "#111214",
-                        titleColor: "#e2e4e9",
-                        bodyColor: "#f5b942",
-                        borderColor: "rgba(255,255,255,0.08)",
+                        backgroundColor: "#ffffff",
+                        titleColor: "#18181b",
+                        bodyColor: "#4f46e5",
+                        borderColor: "#e4e7ec",
                         borderWidth: 1,
                         padding: 10,
                         titleFont: { family: "JetBrains Mono", size: 11 },
@@ -86,18 +86,18 @@ export function WpmChart({ samples }: WpmChartProps) {
                 },
                 scales: {
                     x: {
-                        grid: { color: "rgba(255,255,255,0.03)" },
+                        grid: { color: "rgba(15,23,42,0.04)" },
                         ticks: {
-                            color: "#565c67",
+                            color: "#9aa1ad",
                             maxTicksLimit: 10,
                             font: { family: "JetBrains Mono", size: 10 },
                         },
                     },
                     y: {
                         beginAtZero: true,
-                        grid: { color: "rgba(255,255,255,0.05)" },
+                        grid: { color: "rgba(15,23,42,0.06)" },
                         ticks: {
-                            color: "#565c67",
+                            color: "#9aa1ad",
                             font: { family: "JetBrains Mono", size: 10 },
                         },
                     },

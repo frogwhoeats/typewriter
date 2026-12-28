@@ -221,7 +221,8 @@ export function MultiplayerClient() {
     return (
         <>
             <Header
-                backToSoloHref="/"
+                backToSoloHref="/play"
+                brandHref="/"
                 onFocusInput={
                     room?.phase === "playing" ? engine.focusInput : undefined
                 }
@@ -279,7 +280,7 @@ export function MultiplayerClient() {
                         />
 
                         {room.phase === "countdown" && (
-                            <div className="mb-4 px-4 py-3 rounded-xl bg-accentDim border border-accent/30 flex items-center justify-between font-mono">
+                            <div className="mb-4 px-4 py-3 rounded-xl bg-accentDim border border-accent/20 flex items-center justify-between font-mono">
                                 <span className="text-sm text-accent font-semibold">
                                     Round {round?.roundId} starting in...
                                 </span>

@@ -28,7 +28,7 @@ export function ResultsScreen({
 }: ResultsScreenProps) {
     return (
         <section className="w-full animate-fade-up">
-            <div className="rounded-2xl bg-surface border border-white/5 p-6 sm:p-8 shadow-2xl">
+            <div className="rounded-2xl bg-surface border border-borderSoft p-6 sm:p-8 shadow-[0_8px_32px_rgba(15,23,42,0.06)]">
                 {/* Top Summary & Chart Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                     <div className="lg:col-span-3 flex flex-row lg:flex-col justify-around lg:justify-center gap-4 lg:gap-6">
@@ -54,7 +54,7 @@ export function ResultsScreen({
                 </div>
 
                 {/* Secondary Stats Row */}
-                <div className="mt-8 pt-6 border-t border-white/5 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+                <div className="mt-8 pt-6 border-t border-borderSoft grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
                     <div>
                         <div className="text-xs font-mono text-textMuted mb-1">
                             test type
@@ -102,7 +102,7 @@ export function ResultsScreen({
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <button
                         onClick={onRestart}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-bg font-semibold text-sm hover:brightness-110 transition-all focus:outline-none"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all focus:outline-none"
                     >
                         <svg
                             className="w-4 h-4"

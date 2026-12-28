@@ -82,7 +82,7 @@ export function TypingTest({
             {/* Viewport Wrapper */}
             <div
                 onClick={onClickFocus}
-                className="relative rounded-2xl p-4 sm:p-6 bg-surface/40 border border-white/[0.04] focus-within:border-accent/20 transition-colors"
+                className="relative rounded-2xl p-5 sm:p-7 bg-surface border border-borderSoft shadow-[0_4px_24px_rgba(15,23,42,0.04)] focus-within:border-accent/40 focus-within:shadow-[0_6px_30px_rgba(79,70,229,0.08)] transition-all"
             >
                 <input
                     ref={inputRef}
@@ -160,13 +160,13 @@ export function TypingTest({
                 {/* Blur Overlay when unfocused */}
                 <div
                     onClick={onClickFocus}
-                    className={`blur-overlay absolute inset-0 rounded-2xl bg-bg/55 flex items-center justify-center cursor-pointer z-20 ${
+                    className={`blur-overlay absolute inset-0 rounded-2xl bg-surface/65 flex items-center justify-center cursor-pointer z-20 ${
                         isFocused
                             ? "opacity-0 pointer-events-none"
                             : "opacity-100"
                     }`}
                 >
-                    <div className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-surface border border-white/10 text-textMain text-sm font-medium shadow-xl">
+                    <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface border border-borderSoft text-textMain text-sm font-medium shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
                         <svg
                             className="w-4 h-4 text-accent"
                             viewBox="0 0 24 24"
@@ -190,7 +190,7 @@ export function TypingTest({
                     <button
                         onClick={onRestart}
                         title="Restart test (Esc or Tab+Enter)"
-                        className="p-3 rounded-xl text-textSub hover:text-accent hover:bg-surface border border-transparent hover:border-white/5 transition-all focus:outline-none focus:ring-2 focus:ring-accent/40 group"
+                        className="p-3 rounded-xl text-textSub hover:text-accent hover:bg-surface border border-transparent hover:border-borderSoft hover:shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-accent/30 group"
                     >
                         <svg
                             className="w-5 h-5 group-hover:-rotate-90 transition-transform duration-300"

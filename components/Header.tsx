@@ -9,6 +9,7 @@ interface HeaderProps {
     onFocusInput?: () => void
     showMultiplayerLink?: boolean
     backToSoloHref?: string
+    brandHref?: string
 }
 
 export function Header({
@@ -16,6 +17,7 @@ export function Header({
     onFocusInput,
     showMultiplayerLink = false,
     backToSoloHref,
+    brandHref = "/",
 }: HeaderProps) {
     const [soundOn, setSoundOn] = useState(false)
 
@@ -27,7 +29,7 @@ export function Header({
 
     const brandInner = (
         <>
-            <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/30 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg transition-colors">
+            <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors shadow-sm">
                 <svg
                     className="w-4 h-4"
                     viewBox="0 0 24 24"
@@ -44,7 +46,7 @@ export function Header({
                 <span className="font-mono font-semibold text-lg tracking-tight text-textMain group-hover:text-accent transition-colors">
                     typewriter
                 </span>
-                <span className="hidden sm:inline-block ml-1.5 text-[10px] font-mono uppercase tracking-widest text-textMuted px-1.5 py-0.5 rounded bg-surface border border-white/5">
+                <span className="hidden sm:inline-block ml-1.5 text-[10px] font-mono uppercase tracking-widest text-textSub px-1.5 py-0.5 rounded-md bg-surface border border-borderSoft shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                     v1.0
                 </span>
             </div>
@@ -53,9 +55,9 @@ export function Header({
 
     return (
         <header className="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-3">
-            {backToSoloHref ? (
+            {brandHref ? (
                 <Link
-                    href={backToSoloHref}
+                    href={brandHref}
                     className="flex items-center gap-2.5 group focus:outline-none"
                 >
                     {brandInner}
@@ -73,7 +75,7 @@ export function Header({
                 {showMultiplayerLink && (
                     <Link
                         href="/multiplayer"
-                        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-accentDim hover:bg-accent text-accent hover:text-bg border border-accent/30 text-xs font-semibold transition-all focus:outline-none"
+                        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-accentDim hover:bg-accent text-accent hover:text-white border border-accent/20 text-xs font-semibold transition-all focus:outline-none shadow-sm"
                     >
                         <svg
                             className="w-4 h-4"
@@ -96,7 +98,7 @@ export function Header({
                 {backToSoloHref && (
                     <Link
                         href={backToSoloHref}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/5 text-textSub hover:text-textMain text-xs font-medium transition-all focus:outline-none"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSoft text-textSub hover:text-textMain text-xs font-medium transition-all focus:outline-none shadow-sm"
                     >
                         <span>Solo Mode</span>
                     </Link>
@@ -105,7 +107,7 @@ export function Header({
                 <button
                     onClick={handleToggleSound}
                     title="Toggle keypress sound"
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-white/5 text-textSub hover:text-textMain text-xs font-medium transition-all focus:outline-none"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSoft text-textSub hover:text-textMain text-xs font-medium transition-all focus:outline-none shadow-sm"
                 >
                     {soundOn ? (
                         <svg
