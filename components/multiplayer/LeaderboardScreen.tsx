@@ -15,8 +15,10 @@ interface LeaderboardScreenProps {
 
 function getRankStyle(rank: number): string {
     if (rank === 1) return "text-accent bg-accentDim border-accent/30"
-    if (rank === 2) return "text-slate-700 bg-slate-100 border-slate-300"
-    if (rank === 3) return "text-amber-700 bg-amber-50 border-amber-200"
+    if (rank === 2)
+        return "text-slate-700 bg-slate-100 border-slate-300 dark:text-slate-200 dark:bg-white/10 dark:border-white/20"
+    if (rank === 3)
+        return "text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-400 dark:bg-amber-900/25 dark:border-amber-700/40"
     return "text-textMuted bg-bg border-borderSoft"
 }
 
@@ -183,7 +185,7 @@ export function LeaderboardScreen({
                 {isOwner ? (
                     <button
                         onClick={onReturnToLobby}
-                        className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition-all shadow-[0_4px_14px_rgba(79,70,229,0.28)]"
+                        className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] font-semibold text-sm transition-all shadow-[0_4px_14px_rgba(79,70,229,0.28)] dark:shadow-[0_4px_14px_rgba(245,185,66,0.22)]"
                     >
                         <span>Return to Lobby</span>
                     </button>

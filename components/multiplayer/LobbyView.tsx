@@ -286,7 +286,7 @@ export function LobbyView({
                         <button
                             type="submit"
                             disabled={!isConnected || pendingAction}
-                            className="w-full mt-2 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-[0_4px_14px_rgba(79,70,229,0.28)] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                            className="w-full mt-2 py-3 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] font-semibold text-sm shadow-[0_4px_14px_rgba(79,70,229,0.28)] dark:shadow-[0_4px_14px_rgba(245,185,66,0.22)] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                         >
                             {pendingAction
                                 ? "Connecting..."
@@ -451,7 +451,7 @@ export function LobbyView({
                     <button
                         onClick={onStartRound}
                         disabled={!isConnected}
-                        className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm disabled:opacity-50 transition-all shadow-[0_4px_14px_rgba(79,70,229,0.28)]"
+                        className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] font-semibold text-sm disabled:opacity-50 transition-all shadow-[0_4px_14px_rgba(79,70,229,0.28)] dark:shadow-[0_4px_14px_rgba(245,185,66,0.22)]"
                     >
                         <svg
                             className="w-4 h-4"

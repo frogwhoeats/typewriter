@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { soundEngine } from "@/utils/sound"
+import { ThemeToggle } from "@/components/ThemeToggle"
 
 interface HeaderProps {
     onReset?: () => void
@@ -29,7 +30,7 @@ export function Header({
 
     const brandInner = (
         <>
-            <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white dark:group-hover:text-[#111214] transition-colors shadow-sm">
                 <svg
                     className="w-4 h-4"
                     viewBox="0 0 24 24"
@@ -75,7 +76,7 @@ export function Header({
                 {showMultiplayerLink && (
                     <Link
                         href="/multiplayer"
-                        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-accentDim hover:bg-accent text-accent hover:text-white border border-accent/20 text-xs font-semibold transition-all focus:outline-none shadow-sm"
+                        className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-accentDim hover:bg-accent text-accent hover:text-white dark:hover:text-[#111214] border border-accent/20 text-xs font-semibold transition-all focus:outline-none shadow-sm"
                     >
                         <svg
                             className="w-4 h-4"
@@ -103,6 +104,8 @@ export function Header({
                         <span>Solo Mode</span>
                     </Link>
                 )}
+
+                <ThemeToggle />
 
                 <button
                     onClick={handleToggleSound}

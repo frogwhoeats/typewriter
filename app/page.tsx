@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { MacBookMockup } from "@/components/MacBookMockup"
+import { ThemeToggle } from "@/components/ThemeToggle"
 
 const FEATURES = [
     {
@@ -65,14 +66,20 @@ const FEATURES = [
 
 export default function HomePage() {
     return (
-        <div className="min-h-screen flex flex-col hero-ambient">
+        <div className="relative min-h-screen flex flex-col hero-ambient overflow-x-clip">
+            {/* Subtle full-page grid background pattern */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 hero-grid hero-grid-mask"
+            />
+
             {/* Clean Landing Navigation */}
             <header className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between gap-4">
                 <Link
                     href="/"
                     className="flex items-center gap-2.5 group focus:outline-none"
                 >
-                    <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors shadow-sm">
+                    <div className="w-8 h-8 rounded-lg bg-accentDim border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white dark:group-hover:text-[#111214] transition-colors shadow-sm">
                         <svg
                             className="w-4 h-4"
                             viewBox="0 0 24 24"
@@ -95,7 +102,7 @@ export default function HomePage() {
                     </div>
                 </Link>
 
-                <nav className="flex items-center gap-2 sm:gap-5">
+                <nav className="flex items-center gap-2 sm:gap-4">
                     <a
                         href="#features"
                         className="hidden sm:inline-block text-sm font-medium text-textSub hover:text-textMain transition-colors"
@@ -108,9 +115,10 @@ export default function HomePage() {
                     >
                         Multiplayer
                     </Link>
+                    <ThemeToggle />
                     <Link
                         href="/play"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white text-sm font-semibold shadow-[0_4px_14px_rgba(79,70,229,0.25)] transition-all"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] text-sm font-semibold shadow-[0_4px_14px_rgba(79,70,229,0.25)] dark:shadow-[0_4px_14px_rgba(245,185,66,0.22)] transition-all"
                     >
                         <span>Start Typing</span>
                         <svg
@@ -143,7 +151,7 @@ export default function HomePage() {
 
                         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-textMain leading-[1.08]">
                             Find your flow.{" "}
-                            <span className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 bg-clip-text text-transparent">
+                            <span className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-500 dark:from-amber-300 dark:via-amber-400 dark:to-orange-400 bg-clip-text text-transparent">
                                 Type faster, cleaner, effortlessly.
                             </span>
                         </h1>
@@ -158,7 +166,7 @@ export default function HomePage() {
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                             <Link
                                 href="/play"
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-[0_8px_24px_rgba(79,70,229,0.28)] transition-all"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] font-semibold text-sm shadow-[0_8px_24px_rgba(79,70,229,0.28)] dark:shadow-[0_8px_24px_rgba(245,185,66,0.22)] transition-all"
                             >
                                 <span>Start Typing</span>
                                 <svg
@@ -262,7 +270,7 @@ export default function HomePage() {
                         <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
                             <Link
                                 href="/play"
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-[0_6px_18px_rgba(79,70,229,0.25)] transition-all"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] font-semibold text-sm shadow-[0_6px_18px_rgba(79,70,229,0.25)] dark:shadow-[0_6px_18px_rgba(245,185,66,0.2)] transition-all"
                             >
                                 <span>Launch Typewriter</span>
                             </Link>

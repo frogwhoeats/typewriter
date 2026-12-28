@@ -102,7 +102,7 @@ export function ResultsScreen({
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <button
                         onClick={onRestart}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-[0_4px_14px_rgba(79,70,229,0.28)] transition-all focus:outline-none"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white dark:text-[#111214] font-semibold text-sm shadow-[0_4px_14px_rgba(79,70,229,0.28)] dark:shadow-[0_4px_14px_rgba(245,185,66,0.22)] transition-all focus:outline-none"
                     >
                         <svg
                             className="w-4 h-4"
